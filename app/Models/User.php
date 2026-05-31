@@ -39,4 +39,14 @@ class User extends Authenticatable{
     {
         return $this->hasMany(Transaction::class);
     }
+
+    public function bills()
+    {
+        return $this->hasMany(Bill::class);
+    }
+
+    public function wishlists()
+    {
+        return $this->hasMany(Wishlist::class);
+    }
 }

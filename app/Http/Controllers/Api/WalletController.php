@@ -10,23 +10,52 @@ use Carbon\Carbon;
 
 class WalletController extends Controller
 {
+    public function index()
+    {
+        $wallets = Wallet::where('user_id', Auth::id())->get(['id', 'name_wallet', 'balance', 'category']);
+        return response()->json(['data' => $wallets]);
+    }
+
     public function store(Request $request)
     {
-        $request->validate([
-            'name_wallet' => 'required|string|max:255', // Contoh: "Bank BCA", "Gopay", "Cash"
-            'balance' => 'required|numeric|min:0',
-        ]);
+        try {
+            $request->validate([
+                'name_wallet' => 'required|string|max:255',
+                'balance'     => 'required|numeric|min:0',
+                'category'    => 'required|string',
+            ]);
 
-        $wallet = Wallet::create([
-            'user_id' => Auth::id(), // Mengambil ID user yang sedang login
-            'name_wallet' => $request->name_wallet,
-            'balance' => $request->balance,
-        ]);
+            $wallet = Wallet::create([
+                'user_id'     => Auth::id(),
+                'name_wallet' => $request->name_wallet,
+                'balance'     => $request->balance,
+                'category'    => $request->category,
+            ]);
 
-        return response()->json([
-            'message' => 'Dompet berhasil ditambahkan!',
-            'data' => $wallet
-        ], 201);
+            return response()->json([
+                'message' => 'Berhasil!',
+                'data'    => $wallet
+            ], 201);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Gagal: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function destroy($id)
+    {
+        $wallet = Wallet::where('id', $id)
+                        ->where('user_id', Auth::id())
+                        ->first();
+
+        if (!$wallet) {
+            return response()->json(['message' => 'Wallet tidak ditemukan atau bukan milik Anda.'], 404);
+        }
+
+        $wallet->delete();
+
+        return response()->json(['message' => 'Wallet berhasil dihapus.'], 200);
     }
 
     public function getDashboardSummary()

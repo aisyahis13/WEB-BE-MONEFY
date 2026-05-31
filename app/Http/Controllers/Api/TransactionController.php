@@ -16,7 +16,7 @@ class TransactionController extends Controller
         $validated = $request->validate([
             'wallet_id'        => 'required|exists:wallets,id',
             'title'            => 'required|string|max:255',
-            'amount'           => 'required|numeric|min:0',
+            'amount'           => 'required|numeric|min:1',
             'type'             => 'required|in:income,expense,transfer',
             'category'         => 'required|string',
             'transaction_date' => 'required|date',
@@ -24,12 +24,30 @@ class TransactionController extends Controller
             'note'             => 'nullable|string',
         ]);
 
+        // ── Validasi transfer: wallet asal ≠ wallet tujuan ──
+        if ($validated['type'] === 'transfer') {
+            if ((string) $validated['wallet_id'] === (string) ($validated['to_wallet_id'] ?? '')) {
+                return response()->json([
+                    'message' => 'Wallet asal dan wallet tujuan tidak boleh sama!'
+                ], 422);
+            }
+
+            // Pastikan wallet tujuan milik user yang sama (keamanan)
+            $toWallet = Wallet::find($validated['to_wallet_id']);
+            if (!$toWallet || $toWallet->user_id !== Auth::id()) {
+                return response()->json([
+                    'message' => 'Wallet tujuan tidak valid atau bukan milik Anda.'
+                ], 403);
+            }
+        }
+
         $wallet = Wallet::findOrFail($validated['wallet_id']);
 
         // Cek Saldo (Early Return)
         if ($validated['type'] !== 'income' && $wallet->balance < $validated['amount']) {
             return response()->json(['message' => 'Saldo tidak cukup!'], 400);
         }
+
 
         try {
             // Kita simpan hasil transaction ke variabel $result
@@ -74,8 +92,20 @@ class TransactionController extends Controller
     public function index(Request $request)
     {
         $user = Auth::user();
-        $transactions = $user->transactions()->with('wallet')->latest()->get();
+        $period = $request->query('period', 'all');
+        
+        $query = $user->transactions()->with('wallet')->latest();
 
-        return response()->json($transactions);
+        if ($period === 'day') {
+            $query->whereDate('transaction_date', today());
+        } elseif ($period === 'week') {
+            $query->whereBetween('transaction_date', [now()->startOfWeek(), now()->endOfWeek()]);
+        } elseif ($period === 'month') {
+            $query->whereMonth('transaction_date', now()->month)->whereYear('transaction_date', now()->year);
+        } elseif ($period === 'year') {
+            $query->whereYear('transaction_date', now()->year);
+        }
+
+        return response()->json($query->get());
     }
 }

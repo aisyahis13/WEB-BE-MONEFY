@@ -71,4 +71,14 @@ class AuthController extends Controller
             'token_type' => 'Bearer'
         ], 200);
     }
+
+    public function logout(Request $request)
+    {
+        // Revoke current user token
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json([
+            'message' => 'Successfully logged out'
+        ]);
+    }
 }
