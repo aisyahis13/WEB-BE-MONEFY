@@ -2,7 +2,7 @@
 
 Backend API untuk aplikasi manajemen keuangan pribadi **Monefy**. Dibangun dengan Laravel 13 dan PostgreSQL sebagai database.
 
-## 📋 Daftar Isi
+## Daftar Isi
 
 - [Prasyarat](#prasyarat)
 - [Instalasi & Setup](#instalasi--setup)
@@ -12,7 +12,7 @@ Backend API untuk aplikasi manajemen keuangan pribadi **Monefy**. Dibangun denga
 - [Struktur Project](#struktur-project)
 - [Troubleshooting](#troubleshooting)
 
-## 🔧 Prasyarat
+## Prasyarat
 
 Pastikan teman Anda memiliki software berikut yang sudah terinstal di laptop mereka:
 
@@ -34,7 +34,7 @@ psql --version
 git --version
 ```
 
-## 📦 Instalasi & Setup
+## Instalasi & Setup
 
 ### Step 1: Clone Repository
 
@@ -54,11 +54,11 @@ composer run setup
 
 Script ini akan secara otomatis:
 
-- 📥 Install semua dependency PHP (composer)
-- 🔑 Generate application key
-- 🗄️ Jalankan database migrations
-- 📦 Install Node dependencies (npm)
-- 🏗️ Build asset frontend (Vite)
+-  Install semua dependency PHP (composer)
+-  Generate application key
+-  Jalankan database migrations
+-  Install Node dependencies (npm)
+-  Build asset frontend (Vite)
 
 ### Step 3: Setup Database PostgreSQL
 
@@ -80,7 +80,7 @@ GRANT ALL PRIVILEGES ON DATABASE monefy_db TO monefy_user;
 \q
 ```
 
-## ⚙️ Konfigurasi
+## Konfigurasi
 
 ### File .env
 
@@ -116,7 +116,7 @@ Jika ada seeder, jalankan:
 php artisan db:seed
 ```
 
-## 🚀 Menjalankan Project
+## Menjalankan Project
 
 ### Cara 1: Menggunakan Script Development (Rekomendasi)
 
@@ -128,8 +128,8 @@ composer run dev
 
 Output akan menunjukkan:
 
-- 🖥️ Laravel server berjalan di `http://localhost:8000`
-- 👁️ Logs real-time
+-  Laravel server berjalan di `http://localhost:8000`
+-  Logs real-time
 
 Tekan `Ctrl + C` untuk menghentikan.
 
@@ -157,7 +157,7 @@ npm run dev
 php artisan queue:listen
 ```
 
-## � Git & Commit Convention
+## Git & Commit Convention
 
 Untuk menjaga history commit yang rapi dan mudah dipahami, gunakan format commit message sebagai berikut:
 
@@ -206,7 +206,7 @@ Untuk menjaga history commit yang rapi dan mudah dipahami, gunakan format commit
 - `Fixes #456`
 - `Related to #789`
 
-### ✅ Contoh Commit Message yang Baik:
+### Contoh Commit Message yang Baik:
 
 #### 1. Fitur baru
 
@@ -259,7 +259,7 @@ test(wallet): add unit tests for balance calculation
 chore: update laravel framework to v13.1
 ```
 
-### ❌ Contoh yang TIDAK BAIK:
+### Contoh yang TIDAK BAIK:
 
 ```
 ✗ fixed bug                    # Tidak deskriptif
@@ -270,7 +270,7 @@ chore: update laravel framework to v13.1
 ✗ Update code.                 # Terlalu generic dengan titik
 ```
 
-### 💡 Quick Tips:
+### Quick Tips:
 
 1. **Commit frequently** - commit setiap ada perubahan logical yang selesai
 2. **Single responsibility** - 1 commit = 1 fitur/fix
@@ -279,7 +279,7 @@ chore: update laravel framework to v13.1
 
 ---
 
-## �📚 Testing API dengan Scramble
+## Testing API dengan Scramble
 
 Scramble adalah dokumentasi API otomatis untuk Laravel. Documentasi API sudah di-generate otomatis berdasarkan code Anda.
 
@@ -455,7 +455,7 @@ Response:
     - Error message di response
     - Check file di `storage/logs/laravel.log` untuk detail error
 
-## 📂 Struktur Project
+## Struktur Project
 
 ```
 Backend-Monefy/
@@ -482,7 +482,7 @@ Backend-Monefy/
 └── package.json                # Node dependencies
 ```
 
-## 🔍 Troubleshooting
+## Troubleshooting
 
 ### 1. **Error: "SQLSTATE[HY000] [2002] No such file or directory"**
 
@@ -549,7 +549,7 @@ php artisan config:cache
 php artisan scramble:document
 ```
 
-## 📞 Support & Bantuan Tambahan
+## Support & Bantuan Tambahan
 
 Jika teman Anda menemui masalah:
 
@@ -574,7 +574,7 @@ Jika teman Anda menemui masalah:
 
 ---
 
-**Happy coding! 🎉**
+**Happy coding!**
 
 ## Security Vulnerabilities
 
